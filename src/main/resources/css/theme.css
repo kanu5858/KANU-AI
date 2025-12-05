@@ -1,0 +1,248 @@
+/**
+ * Professional JavaFX Chat Application Stylesheet
+ * ------------------------------------------------
+ * Includes a modern color palette, custom bubble shapes,
+ * hover/focus states, and a distinct, pill-shaped input field.
+ */
+
+/* --- 1. THEME DEFINITIONS --- */
+.root {
+    /* Light theme defaults (e.g., modern, high-contrast) */
+    -fx-primary: #FFFFFF;        /* White (control background, AI bubble) */
+    -fx-secondary: #F7FAFC;       /* Very light gray (subtle borders/dividers) */
+    -fx-accent: #4299E1;         /* Primary accent blue (buttons, active states, and input border) */
+    -fx-background: #EDF2F7;      /* Main window background */
+    -fx-text: #2D3748;            /* Dark text color */
+    -fx-bubble-user-bg: #E6F4FF; /* Light blue for user bubbles */
+    -fx-bubble-ai-bg: -fx-primary; /* White for AI bubbles */
+}
+
+.root.dark {
+    /* Dark theme defaults (e.g., muted, low-light) */
+    -fx-primary: #2D3748;
+    -fx-secondary: #4A5568;
+    -fx-accent: #805AD5;
+    -fx-background: #1A202C;
+    -fx-text: #E2E8F0;
+    -fx-bubble-user-bg: #4A5568;
+    -fx-bubble-ai-bg: #1F2933;
+}
+
+/* --- 2. BASE LAYOUT & TYPOGRAPHY --- */
+.border-pane {
+    -fx-background-color: -fx-background;
+}
+
+.title-label {
+    -fx-wrap-text: false;
+    -fx-text-alignment: left;
+    /* Remove these lines:
+    -fx-pref-width: 160px;
+    -fx-max-width: 250px;
+    */
+}
+
+/* Typing Indicator Styling */
+.typing {
+    -fx-font-style: italic;
+    -fx-opacity: 0.7;
+    -fx-font-size: 0.9em;
+    -fx-text-fill: derive(-fx-text, 40%);
+}
+
+/* --- 3. MESSAGE BUBBLES --- */
+.message-bubble {
+    -fx-padding: 10px 12px;
+    -fx-wrap-text: true;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text;
+    -fx-max-width: 70%;
+
+}
+
+/* User Message (Aligned Right, sharp bottom-right corner) */
+.message-user {
+    -fx-background-color: -fx-bubble-user-bg;
+    -fx-background-radius: 12 12 0 12;
+    -fx-alignment: center-right;
+}
+
+/* AI Message (Aligned Left, sharp bottom-left corner) */
+.message-ai {
+    -fx-background-color: -fx-bubble-ai-bg;
+    -fx-background-radius: 12 12 12 0;
+    -fx-alignment: center-left;
+}
+
+/* --- 4. INPUT BAR & CONTROLS --- */
+/* Top padding for the entire bottom VBox (not used by the prompt field itself) */
+.input-bar-pane {
+    -fx-padding: 10 15 10 15;
+    -fx-background-color: derive(-fx-primary, -5%);
+    -fx-border-color: -fx-secondary;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* * TEXT INPUT FIELD STYLING (The Pill-Shaped Box) */
+.text-field {
+    /* 1. Base Colors and Padding */
+    -fx-background-insets: 0;
+    -fx-background-color: -fx-primary;
+    -fx-padding: 10 15 10 15;
+
+    /* 2. High Radius for Pill Shape */
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+
+    /* 3. Accent Border (Blue Outline) */
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 1.5;
+
+    /* 4. Text Properties */
+    -fx-prompt-text-fill: derive(-fx-text, 40%);
+    -fx-font-size: 1.1em;
+}
+
+/* Text Input Field Focus State (Visual Feedback) */
+.text-field:focused {
+    /* Keep the border thick and the accent color clear */
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 1.5;
+    -fx-background-color: -fx-primary;
+}
+
+/* --- 5. BUTTONS AND INTERACTIVITY (Mouse Listeners) --- */
+.utility-button, .send-button {
+    -fx-background-radius: 20;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+/* Send Button Style (used for "Send to Ollama") */
+.send-button {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: -fx-primary;
+    -fx-padding: 8 15;
+}
+/* GENERAL MESSAGE BUBBLE BASE */
+.message-bubble {
+    -fx-wrap-text: true;
+    -fx-font-size: 14px;
+    -fx-padding: 12 16;
+    -fx-max-width: 520px;
+    -fx-background-insets: 0;
+}
+
+/* USER BUBBLE (RIGHT) */
+.message-user {
+    -fx-background-color: #E6F4FF;
+    -fx-background-radius: 14 14 0 14;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* AI BUBBLE (LEFT) */
+.message-ai {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14 14 14 0;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Small timestamp under bubble */
+.message-timestamp {
+    -fx-font-size: 10px;
+    -fx-text-fill: #A0AEC0;
+    -fx-padding: 2 4 10 4;
+}
+
+/* Utility Buttons (Clear/Settings/Copy Last) */
+.utility-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text;
+    -fx-font-size: 1em;
+    -fx-padding: 5 5;
+}
+.root.dark {
+    -fx-background-color: #1A202C;
+    -fx-text-fill: #E2E8F0;
+}
+
+.root.dark .message-user {
+    -fx-background-color: #2b5278;
+}
+
+.root.dark .message-ai {
+    -fx-background-color: #2D3748;
+}
+
+.root.dark .text-field {
+    -fx-background-color: #2D3748;
+    -fx-text-fill: #E2E8F0;
+    -fx-border-color: #4A5568;
+}
+
+.root.dark .utility-button {
+    -fx-text-fill: #E2E8F0;
+}
+
+/* HOVER EFFECTS */
+.send-button:hover {
+    -fx-background-color: derive(-fx-accent, 10%);
+}
+
+.send-button:pressed {
+    -fx-background-color: derive(-fx-accent, -10%);
+    -fx-scale-y: 0.98;
+    -fx-scale-x: 0.98;
+}
+
+.utility-button:hover {
+    -fx-background-color: derive(-fx-secondary, 10%);
+    -fx-text-fill: -fx-accent;
+}
+
+/* --- 6. COMBO BOX STYLING (Model Selector) --- */
+
+/* Style the ComboBox itself for minimal borders */
+.combo-box {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 5 0 0;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-background-color: -fx-secondary;
+    -fx-background-radius: 8;
+}
+
+.combo-box .arrow-button {
+    -fx-padding: 0 5 0 0;
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: -fx-text;
+}
+
+/* Style the Pop-up List View */
+.combo-box-popup .list-view {
+    -fx-background-color: -fx-primary;
+    -fx-border-color: -fx-secondary;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 10, 0, 0, 2);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: -fx-text;
+    -fx-padding: 8 10 8 10;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: -fx-primary;
+}

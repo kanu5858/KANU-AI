@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="root"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.lj.aichatapp.controllers.MainController"
+            styleClass="border-pane">
+
+    <!-- ░░░░ TOP BAR ░░░░ -->
+    <top>
+        <HBox spacing="10" styleClass="top-bar">
+            <children>
+                <ImageView fx:id="logoView"
+                           fitHeight="24" fitWidth="24"
+                           preserveRatio="true" />
+
+                <Label text="KANU AI" styleClass="title-label" />
+
+                <Pane HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnSettings"
+                        onAction="#onOpenSettings"
+                        text="⚙"
+                        styleClass="utility-button" />
+
+                <Button fx:id="btnClear"
+                        onAction="#onClearConversation"
+                        text="Clear"
+                        styleClass="utility-button" />
+            </children>
+        </HBox>
+    </top>
+
+
+    <!-- ░░░░ CENTER CHAT SCROLL AREA ░░░░ -->
+    <center>
+        <ScrollPane fx:id="scrollPane"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="chat-scroll">
+
+            <content>
+                <VBox fx:id="messagesBox"
+                      spacing="12"
+                      styleClass="messages-box">
+
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+
+    <!-- ░░░░ BOTTOM MESSAGE INPUT ░░░░ -->
+    <bottom>
+        <VBox spacing="8" styleClass="input-bar-pane">
+
+            <!-- ▶ Message field & SEND button -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <children>
+
+                    <TextField fx:id="inputField"
+                               onAction="#onSendMessage"
+                               promptText="Type a message..."
+                               HBox.hgrow="ALWAYS"
+                               styleClass="text-field" />
+
+                    <Button fx:id="btnSend"
+                            onAction="#onSendMessage"
+                            text="Send"
+                            styleClass="send-button" />
+                </children>
+            </HBox>
+
+            <!-- ▶ Typing indicator + Copy Last -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <children>
+                    <Label fx:id="typingIndicator"
+                           text=""
+                           styleClass="typing" />
+
+                    <Pane HBox.hgrow="ALWAYS"/>
+
+                    <Button onAction="#onCopyLast"
+                            text="Copy Last"
+                            styleClass="utility-button" />
+                </children>
+            </HBox>
+
+            <!-- ▶ OLLAMA Controls Pane -->
+            <TitledPane text="Ollama Controls"
+                        expanded="false"
+                        collapsible="true">
+                <content>
+                    <VBox spacing="12">
+
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <children>
+                                <ComboBox fx:id="modelComboBox"
+                                          promptText="Select a model"
+                                          styleClass="combo-box" />
+
+                                <TextField fx:id="promptField"
+                                           promptText="Enter your prompt..."
+                                           HBox.hgrow="ALWAYS"
+                                           styleClass="text-field" />
+
+                                <Button fx:id="sendButton"
+                                        text="Send to Ollama"
+                                        onAction="#sendPrompt"
+                                        styleClass="send-button" />
+                            </children>
+                        </HBox>
+
+                        <TextArea fx:id="responseArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  prefHeight="200"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>
